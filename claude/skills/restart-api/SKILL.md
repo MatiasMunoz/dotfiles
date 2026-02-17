@@ -11,10 +11,15 @@ allowed-tools: Bash
 docker-compose ps
 ```
 
-## Step 2 — Start or restart
+## Step 2 — Rebuild and start
 
-- If **no containers are running** → `docker-compose up -d`
-- If **containers are already running** → `docker-compose restart`
+Always rebuild the API image from the current source code, then start all services:
+
+```bash
+docker-compose up --build -d
+```
+
+This ensures the running binary reflects the current branch.
 
 ## Step 3 — Wait and verify
 
